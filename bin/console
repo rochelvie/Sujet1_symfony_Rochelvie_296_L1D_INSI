@@ -1,0 +1,38 @@
+#!/usr/bin/env php
+<?php
+
+use Symfony\Bundle\FrameworkBundle\Console\Application;
+use Symfony\Component\Console\Input\ArgvInput;
+use Symfony\Component\Dotenv\Dotenv;
+
+if (!in_array(PHP_SAPI, ['cli', 'phpdbg', 'embed'], true)) {
+    echo 'Warning: The console should be invoked via the CLI version of PHP, not the '.PHP_SAPI.' SAPI'.PHP_EOL;
+}
+
+set_time_limit(0);
+
+require dirname(__DIR__).'/vendor/autoload.php';
+
+if (!getenv('APP_ENV')) {
+    if (!class_exists(Dotenv::class)) {
+        throw new LogicException('APP_ENV environment variable is not defined. You need to define an environment variable to load the corresponding .env file.');
+    }
+    (new Dotenv())->loadEnv(dirname(__DIR__).'/.env');
+}
+
+$input = new ArgvInput();
+if (null !== $env = $input->getParameterOption(['--env', '-e'], null, true)) {
+    putenv('APP_ENV='.$env);
+    $_SERVER['APP_ENV'] = $env;
+}
+
+if ($input->hasParameterOption('--no-debug', true)) {
+    putenv('APP_DEBUG=0');
+    $_SERVER['APP_DEBUG'] = 0;
+}
+
+require dirname(__DIR__).'/src/Kernel.php';
+
+$kernel = new Kernel($_SERVER['APP_ENV'], (bool) $_SERVER['APP_DEBUG']);
+$application = new Application($kernel);
+$application->run($input);

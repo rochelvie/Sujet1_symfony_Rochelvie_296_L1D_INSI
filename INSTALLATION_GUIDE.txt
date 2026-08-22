@@ -1,0 +1,128 @@
+📚 **GUIDE D'INSTALLATION RAPIDE - Gestion des Étudiants**
+
+## ✅ Étapes à suivre DANS L'ORDRE
+
+### 1️⃣ Ouvrir le terminal PowerShell dans le projet
+```
+Chemin : c:\Users\PC\Documents\Sujet1_symfony_Rochelvie_296_L1D_INSI
+```
+
+### 2️⃣ Installer les dépendances Composer
+```powershell
+composer install
+```
+(Attendez que toutes les dépendances se téléchargent - peut prendre 2-5 minutes)
+
+### 3️⃣ Créer la base de données SQLite
+```powershell
+php bin/console doctrine:database:create --if-not-exists
+```
+
+### 4️⃣ Créer les tables dans la BD
+```powershell
+php bin/console doctrine:schema:update --force
+```
+
+### 5️⃣ Créer un administrateur (par exemple : admin@example.com)
+```powershell
+php bin/console make:user
+```
+Le système va vous demander :
+- Email : `admin@example.com` (ou votre email)
+- Mot de passe : `Admin123456` (ou votre mot de passe)
+- ROLE_ADMIN : Entrez `yes`
+
+### 6️⃣ Lancer le serveur Symfony
+```powershell
+php bin/console server:run
+```
+
+OU utilisez le serveur PHP intégré :
+```powershell
+php -S localhost:8000 -t public
+```
+
+### 7️⃣ Accéder à l'application
+Ouvrez votre navigateur et allez à :
+```
+http://localhost:8000/etudiant/
+```
+
+---
+
+## 🎯 Cas d'usage typiques
+
+### Ajouter un étudiant
+1. Cliquez sur "➕ Ajouter un étudiant"
+2. Remplissez le formulaire
+3. Cliquez sur "✓ Créer l'étudiant"
+
+### Rechercher un étudiant
+1. Sur la liste, entrez un nom/prénom/email/classe dans la barre de recherche
+2. Cliquez sur "🔍 Rechercher"
+
+### Modifier un étudiant
+1. Dans la liste, cliquez sur "✏️ Modifier"
+2. Modifiez les champs
+3. Cliquez sur "✓ Enregistrer les modifications"
+
+### Supprimer un étudiant
+1. Dans la liste, cliquez sur "🗑️ Supprimer"
+2. Confirmez la suppression
+
+### Voir les détails d'un étudiant
+1. Dans la liste, cliquez sur "👁️ Voir"
+
+---
+
+## ❌ Dépannage
+
+### Erreur : "SQLSTATE: Unable to open database file"
+→ La base de données n'existe pas. Relancez : `php bin/console doctrine:database:create`
+
+### Erreur : "Command not found: php"
+→ PHP n'est pas installé ou pas dans le PATH. Vérifiez : `php --version`
+
+### Erreur : "Command not found: composer"
+→ Composer n'est pas installé. Téléchargez-le : https://getcomposer.org
+
+### Page blanche après accès
+→ Vérifiez les logs : `var/log/dev.log`
+→ Videz le cache : `php bin/console cache:clear`
+
+### Oublié le mot de passe admin
+→ Supprimez la BD et recommencez depuis l'étape 3 :
+```powershell
+php bin/console doctrine:database:drop --force
+```
+
+---
+
+## 📋 Fichiers importants créés
+
+✓ `src/Entity/Etudiant.php` - Entité Étudiant  
+✓ `src/Entity/User.php` - Entité Administrateur  
+✓ `src/Controller/EtudiantController.php` - Routes et logique CRUD  
+✓ `src/Repository/EtudiantRepository.php` - Méthodes de recherche  
+✓ `src/Form/EtudiantType.php` - Formulaire  
+✓ `templates/etudiant/` - Vues Twig (index, show, new, edit)  
+✓ `config/packages/` - Configuration (sécurité, BD, Twig, Framework)  
+✓ `composer.json` - Dépendances PHP  
+✓ `README.md` - Documentation complète  
+
+---
+
+## 🚀 Prêt à démarrer?
+
+Lancez simplement ces 6 commandes dans l'ordre :
+```powershell
+composer install
+php bin/console doctrine:database:create --if-not-exists
+php bin/console doctrine:schema:update --force
+php bin/console make:user
+# (Entrez vos identifiants admin)
+php bin/console server:run
+# Allez à http://localhost:8000/etudiant/
+```
+
+**Bonne chance! 🎉**

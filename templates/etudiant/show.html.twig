@@ -1,0 +1,69 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Détails de l'étudiant - {{ etudiant.nomComplet }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5>👤 {{ etudiant.nomComplet }}</h5>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <h6 class="text-muted">Nom</h6>
+                        <p><strong>{{ etudiant.nom }}</strong></p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-muted">Prénom</h6>
+                        <p><strong>{{ etudiant.prenom }}</strong></p>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <h6 class="text-muted">Email</h6>
+                        <p><a href="mailto:{{ etudiant.email }}">{{ etudiant.email }}</a></p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-muted">Classe</h6>
+                        <p><strong>{{ etudiant.classe }}</strong></p>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <h6 class="text-muted">Date de naissance</h6>
+                        <p><strong>{{ etudiant.dateNaissance|date('d/m/Y') }}</strong></p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-muted">Créé le</h6>
+                        <p><strong>{{ etudiant.createdAt|date('d/m/Y H:i') }}</strong></p>
+                    </div>
+                </div>
+                {% if etudiant.updatedAt %}
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <h6 class="text-muted">Modifié le</h6>
+                            <p><strong>{{ etudiant.updatedAt|date('d/m/Y H:i') }}</strong></p>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+            <div class="card-footer">
+                <a href="{{ path('app_etudiant_edit', {'id': etudiant.id}) }}" class="btn btn-warning">
+                    ✏️ Modifier
+                </a>
+                <a href="{{ path('app_etudiant_index') }}" class="btn btn-secondary">
+                    ← Retour à la liste
+                </a>
+                <form method="POST" action="{{ path('app_etudiant_delete', {'id': etudiant.id}) }}" class="d-inline" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet étudiant?');">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ etudiant.id) }}">
+                    <button type="submit" class="btn btn-danger">
+                        🗑️ Supprimer
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
